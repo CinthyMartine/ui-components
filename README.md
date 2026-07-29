@@ -1,54 +1,34 @@
 # ui-components
 
-Colección de componentes de interfaz interactivos (botones, navbars, tarjetas, etc.) construidos en HTML, CSS y JavaScript vanilla, organizados por categoría.
+Colección de componentes de interfaz interactivos — botones, navbars, cards — hechos en HTML, CSS y JavaScript puro, sin frameworks ni dependencias.
 
-Cada componente es **autocontenido**: vive en su propia carpeta con sus tres archivos (`index.html`, `style.css`, `script.js`) y se puede abrir de forma independiente sin depender de nada externo.
+Cada componente vive en su propia carpeta y es independiente: no depende de nada más del repo, solo de sus propios archivos.
 
 ## Estructura
 
 ```
 ui-components/
   buttons/
-    disintegrate-button/
-      index.html
-      style.css
-      script.js
-      README.md
-    tilt-button/
-      index.html
-      style.css
-      script.js
-      README.md
   navbars/
-    (próximamente)
   cards/
-    (próximamente)
-  README.md
 ```
+
+Dentro de cada categoría hay una carpeta por componente, con sus archivos (`index.html`, `style.css`/`styles.css`, `script.js`) y su propio README explicando qué hace, cómo funciona y cómo personalizarlo.
+
+## Componentes
+
+- [`buttons/`](./buttons)
+- [`navbars/`](./navbars)
+- [`cards/`](./cards)
 
 ## Cómo usar un componente
 
-1. Entra a la carpeta del componente que te interese.
-2. Abre `index.html` directamente en el navegador (doble click, o extensión "Live Server" en VS Code).
-3. Revisa el `README.md` de esa carpeta para ver el detalle de cómo funciona y qué se puede personalizar.
-
-## Componentes disponibles
-
-### Buttons
-
-| Componente | Descripción |
-|---|---|
-| [`disintegrate-button`](./buttons/disintegrate-button) | Botón que se desintegra en cuadritos que caen al hacer click |
-| [`tilt-button`](./buttons/tilt-button) | Botón con efecto de inclinación 3D que sigue el cursor |
+1. Entra a la carpeta del componente.
+2. Copia sus archivos a tu proyecto (o ábrelos directo en el navegador para verlo funcionando).
+3. Revisa su README para saber qué se puede personalizar.
 
 ## Stack
 
 - HTML5
-- CSS3 (variables, animaciones, `transform-style: preserve-3d`)
-- JavaScript vanilla (sin frameworks ni dependencias)
-
-## Roadmap
-
-- [ ] Agregar categoría `navbars/`
-- [ ] Agregar categoría `cards/`
-- [ ] Agregar más variantes de botones (ripple, glitch, confetti, etc.)
+- CSS3
+- JavaScript vanilla

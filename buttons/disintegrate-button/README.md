@@ -1,40 +1,32 @@
 # disintegrate-button
 
-Botón morado de "Iniciar sesión" que, al hacer click, se desintegra en una cuadrícula de fragmentos que caen simulando gravedad, y luego reaparece con un fade para poder probarlo de nuevo.
-
-## Preview
-
-Botón morado con texto blanco → al hacer click se rompe en +90 cuadritos que caen con rotación aleatoria y se desvanecen cerca del final de la caída.
-
-## Archivos
-
-| Archivo | Función |
-|---|---|
-| `index.html` | Estructura del botón |
-| `style.css` | Estilos del botón y de cada fragmento (`.fragmento`) |
-| `script.js` | Lógica de generación y animación de los fragmentos |
+Botón de "Iniciar sesión" que al hacerle click se rompe en un montón de cuadritos que caen, como si se desintegrara. Después de un rato el botón vuelve a aparecer para poder usarlo de nuevo.
 
 ## Cómo funciona
 
-1. Al hacer click, se toma el `getBoundingClientRect()` del botón para saber su posición y tamaño exactos.
-2. Se genera una cuadrícula de `divs` (`cols` x `rows`), uno por cada "cuadrito", posicionados encima del botón original.
-3. Cada fragmento se anima con la Web Animations API (`element.animate()`): cae, rota y se desvanece con valores aleatorios de dirección, distancia y duración, usando un `cubic-bezier` que simula aceleración por gravedad.
-4. El botón original se oculta (`opacity: 0`) mientras caen los fragmentos.
-5. Al terminar la animación, los fragmentos se eliminan del DOM y el botón reaparece con una transición suave.
+Al hacer click se toma la posición y tamaño exacto del botón con `getBoundingClientRect()`. Con eso se genera una cuadrícula de divs (los fragmentos) puestos exactamente encima del botón original.
+
+Cada fragmento se anima con la Web Animations API (`element.animate()`) con valores aleatorios de dirección, rotación y duración, así no caen todos igual. Se desvanecen recién cerca del final de la caída, no desde el principio.
+
+El botón original se esconde apenas se hace click, y cuando termina la animación se borran los fragmentos y el botón vuelve con un fade.
+
+## Archivos
+
+- `index.html` — el botón
+- `style.css` — estilos del botón y de los fragmentos
+- `script.js` — lógica de la desintegración
+
+## Uso
+
+Copia los tres archivos a tu proyecto y enlázalos como están en el `index.html`. El botón funciona solo, no necesita configuración adicional — el evento de click ya está conectado en `script.js`.
 
 ## Personalización
 
 En `script.js`:
-
-- `cols` / `rows` — cantidad de fragmentos (más = efecto más granular, pero más costoso).
-- `duration` — velocidad de caída de cada fragmento.
-- `fallDist` — qué tan lejos caen antes de desaparecer.
-- `tiempoTotal` — debe ajustarse siempre junto con `duration`, ya que define cuánto espera el script antes de limpiar los fragmentos y volver a mostrar el botón.
+- `cols` y `rows` — cuántos fragmentos se generan
+- `duration` — velocidad de caída
+- `fallDist` — qué tan lejos caen
+- `tiempoTotal` — cuánto espera antes de limpiar los fragmentos y mostrar el botón de nuevo (si cambias `duration`, ajusta este también o la animación se corta antes de tiempo)
 
 En `style.css`:
-
-- `--purple-1` / `--purple-2` — colores del degradado del botón (los fragmentos heredan el mismo degradado).
-
-## Uso
-
-Abre `index.html` en el navegador, o impórtalo como componente independiente copiando los tres archivos a tu proyecto.
+- `--purple-1` y `--purple-2` — colores del degradado del botón

@@ -1,0 +1,175 @@
+:root {
+
+    --navy-950: #0a0e17;
+    --navy-900: #0f1420;
+    --glass-bg: rgba(18, 24, 38, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --text-main: #eef1f7;
+    --text-muted: #9aa4b8;
+    --accent: #5eead4;
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--navy-950);
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+/* Fondo de demostración */
+.demo-bg {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('fondo.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hint {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    background: rgba(10, 14, 23, 0.5);
+    padding: 10px 20px;
+    border-radius: 12px;
+    backdrop-filter: blur(6px);
+}
+
+/* NAVBAR FLOTANTE */
+.navbar {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 999px; /* puntas bien curvas, forma de píldora */
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    overflow: hidden;
+    transition: max-width 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                padding 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navbar-inner {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 0.75rem 1.5rem;
+    white-space: nowrap;
+}
+
+.nav-logo {
+    color: var(--text-main);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+/* Estado colapsado: solo cabe el "logo" */
+.navbar {
+    max-width: 130px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.75rem;
+
+    opacity: 0;
+    transform: translateX(8px);
+    pointer-events: none;
+    transition: opacity 0.35s ease 0.05s, transform 0.35s ease 0.05s;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+    color: var(--accent);
+}
+
+/* Estado expandido (hover, foco o clase .open desde JS) */
+.navbar.open {
+    max-width: 640px;
+}
+
+.navbar.open .nav-links {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+}
+
+/* Accesibilidad: también expande con teclado */
+.navbar:focus-within {
+    max-width: 640px;
+}
+
+.navbar:focus-within .nav-links {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+}
+
+/* Respeta preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    .navbar,
+    .nav-links {
+        transition: none;
+    }
+}
+
+/* Responsive: en pantallas chicas, siempre expandida y con wrap */
+@media (max-width: 640px) {
+    .navbar {
+    max-width: 92vw;
+    top: 14px;
+    }
+
+    .navbar-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem 1.25rem;
+        padding: 0.85rem 1.25rem;
+    }
+
+    .nav-links {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.6rem 1.1rem;
+        width: 100%;
+    }
+
+    .navbar {
+        max-width: 92vw !important;
+    }
+}
